@@ -1,35 +1,27 @@
 package com.hotel.system;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 
-public class Booking {
-    public String bookingId;
-    public Room room;
-    public Guest guest;
-    public LocalDate checkIn;
-    public LocalDate checkOut;
+public class Booking implements Chargeable {
+    private Guest guest;
+    private Room room;
+    private int nights;
+    private double totalAmount;
 
-    public Booking(String id, Room room, Guest guest, LocalDate in, LocalDate out) {
-        this.bookingId = id;
-        this.room = room;
+    public Booking(Guest guest, Room room, int nights) {
         this.guest = guest;
-        this.checkIn = in;
-        this.checkOut = out;
-    }
-
-    public String getBookingId() { return bookingId; }
-    public Room getRoom() { return room; }
-
-    public BigDecimal calculateTotal() {
-        long nights = ChronoUnit.DAYS.between(checkIn, checkOut);
-        return room.nightlyRate.multiply(BigDecimal.valueOf(nights));
+        this.room = room;
+        this.nights = nights;
+        // Simple calculation: nights * room price
+        this.totalAmount = nights * room.getPrice();
     }
 
     @Override
-    public String toString() {
-        return "Booking ID: " + bookingId + " | Guest: " + guest.getFullName() +
-                " | Room: " + room.getRoomId() + " | Date: " + checkIn + " to " + checkOut +
-                " | Total: €" + calculateTotal();
+    public double getFinalCost() {
+        return totalAmount;
+    }
+
+    public void displayBooking() {
+        System.out.println("Mysafiri: " + guest.getName());
+        System.out.println("Dhoma: " + room.getPrice());
+        System.out.println("Pagesa ne total: $" + getFinalCost());
     }
 }

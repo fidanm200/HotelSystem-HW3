@@ -20,6 +20,11 @@ public class Guest {
 
     @Override
     public String toString() {
-        return "Guest: " + getFullName() + " (" + email + ") ";
+        return "Mysaifir: " + getFullName() + " (" + email + ") ";
+    }
+
+    // shtova kt pjes qe klasat tjera ta ken te qarte
+    public String getName() {
+        return firstName + " " + lastName;
     }
 }
