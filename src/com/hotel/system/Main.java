@@ -51,6 +51,7 @@ package com.hotel.system;
 
 public class Main {
     public static void main(String[] args) {
+
         //  Setup the Hotel
         Hotel myHotel = new Hotel();
 
