@@ -10,4 +10,14 @@ public abstract class Staff {
     }
 
     public abstract void performWork();
+
+    public int getTopTaskIndex(int[] priorities) {
+        int bestIndex = 0;
+        for (int i = 1; i < priorities.length; i++) {
+            if (priorities[i] < priorities[bestIndex]) {
+                bestIndex = i;
+            }
+        }
+        return bestIndex;
+    }
 }

@@ -7,6 +7,8 @@ public class Room implements Bookable {
     private String roomType;
     private double price;
     private boolean isOccupied; // New variable for Homework 2
+    private int bedCount;
+    private Guest guest;
 
     public Room(int roomNumber, String roomType, double price) {
         this.roomNumber = roomNumber;
@@ -29,7 +31,23 @@ public class Room implements Bookable {
     }
 
     // getter i thjesht i perdorur edhe ne homework1
-    public double getPrice() {
+    public  double getPrice() {
         return price;
     }
+
+    public boolean hasThreeDayVacancy(boolean[] occupancy) {
+        int count = 0;
+        for (int i = 0; i < occupancy.length; i++) {
+            if (occupancy[i] == false) {
+                count++;
+                if (count >= 3) return true;
+            } else {
+                count = 0;
+            }
+        }
+        return false;
+    }
+    public int getBedCount() { return this.bedCount; }
+    public int getRoomNumber() { return this.roomNumber; }
+    public Guest getGuest() { return this.guest; }
 }
