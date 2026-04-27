@@ -52,22 +52,19 @@ package com.hotel.system;
 public class Main {
     public static void main(String[] args) {
 
-        //  Setup the Hotel
+        // 1. Setup the Hotel
         Hotel myHotel = new Hotel();
 
-        // Shto dhomen
+        // 2. Shto dhomen
         Room standard = new Room(101, "Standard", 150.0);
         myHotel.addRoom(standard);
 
-        // regjistro guest
-        Guest guest1 = new Guest("G-01", "Fidan", "Memishi", "fidanm2004@gmail.com");
-
+        // 3. Regjistro guest
+        Guest guest1 = new Guest("G-01", "Fidan", "Memishi", "fidanm2004@gmail.com", "Guest");
         try {
-            //  Duhet te punoje ne regull
             System.out.println("--- Provon bookingun e pare ---");
             myHotel.makeBooking("B-101", standard, guest1, 2);
 
-            // Duhet te jete fail sepse dhoma eshte e zene
             System.out.println("\n--- Provon Te rezervoj dhomen per se dyti here ---");
             myHotel.makeBooking("B-102", standard, guest1, 1);
 
@@ -75,7 +72,7 @@ public class Main {
             System.out.println("KUJDES: " + e.getMessage());
         }
 
-        // kerkesa e homework2 - teston staff dhe service
+        // 4. Homework 2 - Teston staff dhe service
         System.out.println("\n--- Duke testuar Stafin dhe Servisin ---");
         FrontDesk staff1 = new FrontDesk("Elena", "ST-01");
         SpaTreatment spa = new SpaTreatment("SPA-1", "Masazh", 60.0);
@@ -83,6 +80,38 @@ public class Main {
         staff1.performWork();
         System.out.println(spa.toString());
 
-        System.out.println("\nProcesi perfundon me sukses!.");
+        // 5. TESTIMET E REJA (HOMEWORK 3)
+
+        System.out.println("\n===== TESTIMET E REJA (HOMEWORK 3) =====");
+
+        // Req 2: Testimi i Pershendetjes
+        System.out.println("--- Testimi i Pershendetjes ---");
+        char[] greetingTemplate = {'*', '-', 'H', 'e', 'l', 'l', 'o'};
+        Guest testGuest = new Guest("G-05", "Fidan", "Test", "test@email.com", "Admin");
+        System.out.println(testGuest.buildGreeting(greetingTemplate));
+
+        // Req 8: Testimi i Pastrimit
+        System.out.println("\n--- Testimi i Pastrimit ---");
+        HousekeepingStaff cleaner = new HousekeepingStaff("Elena", "ST-10");
+        char[] floorStatus = {'C', 'D', 'C', 'D', 'D', 'C'};
+        int dirtyCount = cleaner.countDirtyRooms(floorStatus);
+        System.out.println("Dhomat qe duhen pastruar: " + dirtyCount);
+
+        // Req 19: Testimi i Zbritjes- Static Method
+        System.out.println("\n--- Testimi i Zbritjeve ---");
+        double[] prices = {100.0, 200.0, 50.0};
+        char[] tiers = {'A', 'B', 'Z'};
+        HotelService.applyTierDiscounts(prices, tiers);
+
+        // Req 17: Testimi i Exception-it per Kapacitetin
+        System.out.println("\n--- Testimi i Kapacitetit ---");
+        try {
+            Room testRoom = new Room(202, "Deluxe", 200.0);
+            myHotel.checkRoomCapacity(testRoom, 4);
+        } catch (RoomCapacityExceededException e) {
+            System.out.println("GABIM I KAPUR: " + e.getMessage());
+        }
+
+        System.out.println("\nProcesi perfundon me sukses!");
     }
-} 
+}

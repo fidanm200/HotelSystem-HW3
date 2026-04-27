@@ -8,7 +8,6 @@ public class SpaTreatment extends HotelService {
 
     @Override
     public double calculateFinalCost() {
-        // Simple beginner logic: just add a flat $15 service fee
         double total = baseCost + 15.0;
         return total;
     }

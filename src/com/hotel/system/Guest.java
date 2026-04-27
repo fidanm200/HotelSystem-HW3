@@ -9,12 +9,13 @@ public class Guest {
     private String lastName;
     private String email;
 
-    // Regjistron new guest
-    public Guest(String guestId, String Emri, String Mbiemri, String email) {
+    //  Shtohet 'String role' ne fund
+    public Guest(String guestId, String Emri, String Mbiemri, String email, String role) {
         this.guestId = guestId;
         this.firstName = Emri;
         this.lastName = Mbiemri;
         this.email = email;
+        this.role = role;
     }
 
     public String getFullName() {
@@ -23,24 +24,26 @@ public class Guest {
 
     @Override
     public String toString() {
-        return "Mysaifir: " + getFullName() + " (" + email + ") ";
+        return "Mysafir: " + getFullName() + " (" + email + ") ";
     }
 
-    // shtova kt pjes qe klasat tjera ta ken te qarte
     public String getName() {
         return firstName + " " + lastName;
     }
 
     public String buildGreeting(char[] template) {
-        String msg = "";
-        char firstLetter = this.role.charAt(0);
-        for (char c : template) {
-            if (c == '*') msg += firstLetter;
-            else msg += c;
-        }
-        return "Hello " + this.name + ": " + msg;
-    }
+        if (this.role == null) return "Pershendetje " + this.firstName;
 
+        StringBuilder sb = new StringBuilder();
+        for (char c : template) {
+            if (c == '*') {
+                sb.append(this.role.charAt(0));
+            } else {
+                sb.append(c);
+            }
+        }
+        return "Pershendetje " + this.firstName + ": " + sb.toString();
+    }
 
     public int getId() {
         return this.id;

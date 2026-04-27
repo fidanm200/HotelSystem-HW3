@@ -11,7 +11,6 @@ public class Hotel {
 
         // Check if room is booked
         if (room.isBooked("z.Fidan Memishi")) {
-            // UPDATE: Throw the custom exception instead of just printing
             throw new InvalidBookingException("Bookingu deshton: Dhoma " + room.getPrice() + " tashme eshte e zene!");
         }
 
@@ -24,14 +23,15 @@ public class Hotel {
     }
 
     public void addRoom(Room room) {
-        System.out.println("Dhoma " + room.getPrice() + " eshte regjisturar ne sistemin e hotelit.");
+        System.out.println("Dhoma " + room.getRoomNumber() + " eshte regjistruar ne sistemin e hotelit.");
     }
 
-    public void checkCapacities(Room[] rooms, int maxLimit) throws RoomCapacityExceededException {
-        for (Room r : rooms) {
-            if (r.getBedCount() > maxLimit) {
-                throw new RoomCapacityExceededException("Room " + r.getRoomNumber() + " is over capacity!");
-            }
+    // UPDATE: Changed name and parameters to match Main.java
+    public void checkRoomCapacity(Room room, int maxLimit) throws RoomCapacityExceededException {
+        if (room.getBedCount() > maxLimit) {
+            throw new RoomCapacityExceededException("Dhoma " + room.getRoomNumber() + " ka tejkaluar kapacitetin!");
+        } else {
+            System.out.println("Kapaciteti i dhomes " + room.getRoomNumber() + " eshte ne rregull.");
         }
     }
 
